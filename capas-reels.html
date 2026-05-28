@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capas Reels — KA | Inteligência para Marcas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,900&family=IBM+Plex+Mono:wght@300;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;display:flex;flex-direction:column;gap:24px;padding:24px;align-items:center;min-height:100vh;min-height:100dvh}
+
+/* ---------- ESTRUTURA DA CAPA (360x640 = 9:16) ---------- */
+.reel{width:360px;height:640px;position:relative;overflow:hidden;flex-shrink:0}
+
+/* 1. FOTO REAL — trocar a url(...) pelo base64 da foto (JPEG q72, max-w 600px) */
+.r-photo{position:absolute;inset:0;background-size:cover;background-position:center}
+
+/* placeholder provisório (some quando entrar a foto real) */
+.ph1{background:
+  radial-gradient(120% 90% at 50% 18%, #caa24a 0%, #8a6e2c 38%, #3f4d3a 70%, #243024 100%);}
+.ph2{background:
+  radial-gradient(120% 90% at 50% 30%, #b98a5e 0%, #8a5f3d 40%, #5a4330 72%, #33271c 100%);}
+
+/* 2. GRADIENTE AZUL MARINHO (NUNCA mudar) */
+.r-grad{position:absolute;inset:0;background:linear-gradient(to top,#152535 30%,rgba(21,37,53,.75) 46%,rgba(21,37,53,.35) 60%,transparent 78%)}
+
+/* 3. TEXTURA (sempre presente) */
+.r-tex{position:absolute;bottom:0;left:0;right:0;height:58%;
+  background-image:repeating-linear-gradient(45deg,transparent,transparent 14px,rgba(255,255,255,.035) 14px,rgba(255,255,255,.035) 15px),repeating-linear-gradient(-45deg,transparent,transparent 14px,rgba(255,255,255,.035) 14px,rgba(255,255,255,.035) 15px);
+  mask-image:linear-gradient(to top,rgba(0,0,0,.6),transparent);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.6),transparent);pointer-events:none;z-index:1}
+
+/* 4. MARCA D'ÁGUA */
+.r-wm{position:absolute;top:20%;left:10px;z-index:2;font-family:'Playfair Display',serif;font-weight:900;font-size:46px;line-height:.85;color:rgba(237,232,221,.04);pointer-events:none;text-transform:uppercase}
+
+/* 5. LABEL */
+.r-lab{position:absolute;top:16%;left:12px;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:500;letter-spacing:4px;text-transform:uppercase;padding:4px 12px;border-radius:4px;z-index:5;color:#FFF;background:rgba(61,107,126,.75)}
+
+/* 6. TÍTULO + GRIFADO */
+.r-ct{position:absolute;bottom:18%;left:14px;right:14px;z-index:5}
+.r-title{font-family:'Playfair Display',serif;font-weight:900;color:#FFF;font-size:34px;line-height:1.02}
+.r-grif{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:42px;line-height:1.02;display:block;margin-top:2px}
+
+/* 7. TRAÇO + HANDLE */
+.r-bar{height:3px;width:32px;border-radius:2px;margin:7px 0}
+.r-handle{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:300;letter-spacing:2px;color:rgba(255,255,255,.3)}
+
+/* cores do grifado */
+.c-canela{color:#CC8855}
+.bg-canela{background:#CC8855}
+.c-azul{color:#7EA8B3}
+.bg-azul{background:#7EA8B3}
+</style>
+</head>
+<body>
+
+  <!-- ====================== CAPA 01 ====================== -->
+  <!-- Foto 01: Oval Office. Label ANÁLISE. Grifado: Canela. -->
+  <div class="reel">
+    <!-- 1. FOTO — troque a classe ph1 por: style="background-image:url(data:image/jpeg;base64,XXXX)" -->
+    <div class="r-photo ph1"></div>
+    <!-- 2. gradiente -->
+    <div class="r-grad"></div>
+    <!-- 3. textura -->
+    <div class="r-tex"></div>
+    <!-- 4. marca d'água -->
+    <div class="r-wm">SOBRENOME<br>SOBRENOME<br>SOBRENOME<br>SOBRENOME</div>
+    <!-- 5. label -->
+    <div class="r-lab">ANÁLISE</div>
+    <!-- 6. título + grifado -->
+    <div class="r-ct">
+      <div class="r-title">QUANDO UM<br>SOBRENOME<br>VIRA</div>
+      <span class="r-grif c-canela">Símbolo.</span>
+      <!-- 7. traço + handle -->
+      <div class="r-bar bg-canela"></div>
+      <div class="r-handle">@kellyalbert.brand</div>
+    </div>
+  </div>
+
+  <!-- ====================== CAPA 02 ====================== -->
+  <!-- Foto 02: grid garoto/sapatos. Label ANÁLISE. Grifado: Azul Claro. -->
+  <div class="reel">
+    <!-- 1. FOTO — troque a classe ph2 por: style="background-image:url(data:image/jpeg;base64,XXXX)" -->
+    <div class="r-photo ph2"></div>
+    <!-- 2. gradiente -->
+    <div class="r-grad"></div>
+    <!-- 3. textura -->
+    <div class="r-tex"></div>
+    <!-- 4. marca d'água -->
+    <div class="r-wm">REAL<br>REAL<br>REAL<br>REAL<br>REAL</div>
+    <!-- 5. label -->
+    <div class="r-lab">ANÁLISE</div>
+    <!-- 6. título + grifado -->
+    <div class="r-ct">
+      <div class="r-title">ELE É<br>REAL OU</div>
+      <span class="r-grif c-azul">IA?</span>
+      <!-- 7. traço + handle -->
+      <div class="r-bar bg-azul"></div>
+      <div class="r-handle">@kellyalbert.brand</div>
+    </div>
+  </div>
+
+</body>
+</html>
